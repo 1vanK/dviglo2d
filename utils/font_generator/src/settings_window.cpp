@@ -38,11 +38,10 @@ namespace
 
 FilePicker open_file_picker;
 
-// Инициализируем поля save_file_picker
+// Инициализируем поля open_file_picker
 const bool static_obj_initialized = []()
 {
     open_file_picker.mode = FilePickerMode::open_file;
-    open_file_picker.result_text() = (get_base_path() / "result.fnt").string();
 
     return true;
 }();

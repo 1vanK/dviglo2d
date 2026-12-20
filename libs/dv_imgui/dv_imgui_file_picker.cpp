@@ -53,19 +53,22 @@ constexpr const char* get_action_button_label(FilePickerMode mode) noexcept
     return "";
 }
 
+void FilePicker::open()
+{
+    need_open_ = true;
+}
+
 bool FilePicker::show()
 {
     namespace ig = ImGui;
 
-    if (!is_open)
-        return false;
-
     const char* title = get_title(mode);
 
-    if (!ig::IsPopupOpen(title))
+    if (need_open_)
+    {
         ig::OpenPopup(title);
-
-    is_open = true;
+        need_open_ = false;
+    }
 
     // Сменится на true при нажатии кнопки "Открыть" или "Сохранить" (в зависимости от типа диалога)
     bool confirmed = false;
@@ -73,7 +76,10 @@ bool FilePicker::show()
     ig::SetNextWindowPos(ImVec2(100.f, 100.f), ImGuiCond_FirstUseEver);
     ig::SetNextWindowSize(ImVec2(500.f, 500.f), ImGuiCond_FirstUseEver);
 
-    if (ig::BeginPopupModal(title, &is_open, ImGuiWindowFlags_NoCollapse))
+    // Без переменной не будет крестика
+    bool unused_open = true;
+
+    if (ig::BeginPopupModal(title, &unused_open, ImGuiWindowFlags_NoCollapse))
     {
         // Список файлов
         {
@@ -101,17 +107,13 @@ bool FilePicker::show()
             ig::SameLine();
             if (ig::Button(action_button_label, ImVec2(button_width, 0)))
             {
-                is_open = false;
                 confirmed = true;
                 ig::CloseCurrentPopup();
             }
 
             ig::SameLine();
             if (ig::Button(cancel_button_label, ImVec2(button_width, 0)))
-            {
-                is_open = false;
                 ig::CloseCurrentPopup();
-            }
         }
 
         ig::EndPopup();

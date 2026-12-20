@@ -79,7 +79,7 @@ void show_settings_window(unique_ptr<SpriteFont>& font,
             if (ig::Button(explore_button_label.c_str()))
             {
                 open_file_picker.result_text() = font_settings.src_path;
-                open_file_picker.is_open = true;
+                open_file_picker.open();
             }
         }
 

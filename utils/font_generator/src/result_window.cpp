@@ -84,7 +84,7 @@ void show_result_window(const SpriteFont* font, const i64 generation_time_ms)
                 ig::SetCursorPosX(ig::GetCursorPosX() + offset);
 
                 if (ig::Button(save_button_label.c_str()))
-                    save_file_picker.is_open = true;
+                    save_file_picker.open();
             }
         }
     }

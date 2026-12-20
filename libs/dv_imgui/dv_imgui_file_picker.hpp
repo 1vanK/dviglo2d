@@ -22,6 +22,9 @@ enum class FilePickerMode
 class FilePicker
 {
 private:
+    // Нужно ли вызвать ig::OpenPopup в следующем кадре
+    bool need_open_ = false;
+
     // Результат
     //std::vector<fs::path> result_;
 
@@ -32,8 +35,7 @@ public:
     // Открываем или сохраняем
     FilePickerMode mode = FilePickerMode::open_file;
 
-    // Видимо ли окно
-    bool is_open = false;
+    void open();
 
     StrUtf8& result_text() { return result_text_; }
 
